@@ -1,0 +1,3 @@
+npx create-react-app frontend //to react react for frontend
+mkdir backend //to create folder for backend
+npm init -y //to make folder i.e make as node project

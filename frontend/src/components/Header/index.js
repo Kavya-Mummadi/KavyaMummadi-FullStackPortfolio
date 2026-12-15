@@ -1,3 +1,4 @@
+
 import { withRouter } from "react-router-dom";
 import { Link } from "react-router-dom";
 import { Component } from "react";
@@ -11,10 +12,16 @@ class Header extends Component {
 
     handleNavClick = (path, label) => {
         const { history } = this.props;
+
         this.setState({ activeItem: label });
+
         history.push(path);
+
         setTimeout(() => {
-            const section = document.getElementById(label.toLowerCase().replace(" ", "-"));
+            const section = document.getElementById(
+                label.toLowerCase().replace(" ", "-")
+            );
+
             if (section) {
                 section.scrollIntoView({ behavior: "smooth" });
             }
@@ -34,6 +41,7 @@ class Header extends Component {
                         className="portfolio-logo"
                     />
                 </div>
+
                 <ul className="nav-menu-items-container">
                     {headerItems.map((each) => (
                         <li key={each.id} className="nav-menu-item">
@@ -41,9 +49,16 @@ class Header extends Component {
                                 to={each.path}
                                 onClick={(e) => {
                                     e.preventDefault();
-                                    this.handleNavClick(each.path, each.label); // pass label here
+                                    this.handleNavClick(
+                                        each.path,
+                                        each.label
+                                    );
                                 }}
-                                className={`link-styles ${activeItem === each.label ? "cursor-label" : ""}`}
+                                className={`link-styles ${
+                                    activeItem === each.label
+                                        ? "cursor-label"
+                                        : ""
+                                }`}
                             >
                                 {each.label}
                             </Link>
